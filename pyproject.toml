@@ -1,0 +1,32 @@
+[project]
+name = "mcp-oauth-example"
+version = "0.1.0"
+description = "A small MCP server with its own OAuth 2.1 login, scopes and per-user data"
+readme = "README.md"
+authors = [{ name = "Pablo Keirse" }]
+requires-python = ">=3.13"
+dependencies = [
+    "mcp>=2.4,<3",
+    "python-multipart>=0.0.37",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+mcp-oauth-example = "mcp_oauth_example.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
